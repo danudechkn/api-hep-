@@ -1,7 +1,7 @@
 import dotenv from "dotenv";
 dotenv.config();
 
-module.exports = {
+const config = {
   development: {
     username: process.env.DB_USER || "root",
     password: process.env.DB_PASS || "",
@@ -27,3 +27,4 @@ module.exports = {
     dialect: process.env.DB_DIALECT,
   },
 };
+export default config;
