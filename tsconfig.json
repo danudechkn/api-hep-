@@ -43,19 +43,17 @@
   // }
   "compilerOptions": {
     "target": "ES2020",
-    "module": "commonjs",
-
+    "module": "node16",
     "rootDir": "./src",
     "outDir": "./dist",
-
     "strict": true,
-
     "esModuleInterop": true,
+    "moduleResolution": "node16",
+    "typeRoots": ["./src/types", "./node_modules/@types"],
 
-    "moduleResolution": "bundler",
-
-    "typeRoots": ["./src/types", "./node_modules/@types"]
+    // --- เพิ่ม 2 บรรทัดนี้เพื่อให้ใช้งาน Decorators ของ Sequelize v7 ได้ ---
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true
   },
-
   "include": ["src/**/*"]
 }

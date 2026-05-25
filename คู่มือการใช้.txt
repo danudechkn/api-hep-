@@ -47,6 +47,11 @@ npm install -D typescript ts-node-dev @types/node
 npm install mysql2
 npx tsc --init
 npm i nodemon
+npm install -D sequelize-cli-typescript
+npm i @sequelize/core@alpha 
+npm i @sequelize/mysql
+npm i @sequelize/mariadb
+npm i @sequelize/sqlite3
 
 // ===============================
 sequelize command
@@ -73,3 +78,24 @@ sequelize command
   sequelize model:create                      Generates a model and its migration
   sequelize seed:generate                     Generates a new seed file
   sequelize seed:create                       Generates a new seed file
+
+  model
+
+  import { Model, InferAttributes, InferCreationAttributes, CreationOptional, DataTypes } from '@sequelize/core';
+import { Attribute, PrimaryKey, AutoIncrement, NotNull, Table } from '@sequelize/core/decorators-legacy';
+
+@Table({ tableName: 'ชื่อตารางในฐานข้อมูล' })
+export class ชื่อโมเดล ตัวแรกพิมพ์ใหญ่ extends Model<InferAttributes<ชื่อโมเดล>, InferCreationAttributes<ชื่อโมเดล>> {
+  
+  @Attribute(DataTypes.INTEGER)
+  @PrimaryKey
+  @AutoIncrement
+  declare id: CreationOptional<number>; // ฟิลด์นี้ระบุเป็นประเภทใส่หรือไม่ใส่ก็ได้ (ตอนกรอกข้อมูลใหม่)
+
+  @Attribute(DataTypes.STRING)
+  @NotNull
+  declare name: string; // ตัวอย่างฟิลด์สตริง ห้ามเป็นค่าว่าง
+
+  @Attribute(DataTypes.STRING)
+  declare description: string | null; // ตัวอย่างฟิลด์สตริง ยอมรับค่าว่างได้
+}
