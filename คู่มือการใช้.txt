@@ -46,6 +46,7 @@ npm install sequelize mysql2
 npm install -D typescript ts-node-dev @types/node
 npm install mysql2
 npx tsc --init
+npm i nodemon
 
 // ===============================
 sequelize command
