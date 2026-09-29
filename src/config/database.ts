@@ -1,6 +1,4 @@
 // connect mysql db for models
-import dotenv from "dotenv";
-dotenv.config();
 import { Sequelize } from "@sequelize/core";
 import { MySqlDialect } from "@sequelize/mysql";
 
