@@ -77,3 +77,6 @@ const sequelize = new Sequelize({
 } as any);
 
 export { sequelize, Sequelize };
+export * from "./pat";
+// export * from "./opd_option";
+export default sequelize;

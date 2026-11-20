@@ -77,3 +77,19 @@ const sequelize = new Sequelize({
 } as any);
 
 export { sequelize, Sequelize };
+
+// ex ===================================
+
+// export { sequelize, Sequelize, dbppk };
+// export * from "./appoint_form";
+// export * from "./appoint_formimage";
+// export * from "./location";
+// export * from "./pat";
+// export * from "./pat_appoint";
+// export * from "./v_patient_is";
+// export * from "./app_person";
+// export * from "./app_config";
+// export * from "./app_user";
+// export * from "./doctor_name";
+// export * from "./app_personfunctionalunit";
+// export default dbppk;
