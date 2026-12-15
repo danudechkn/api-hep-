@@ -1,10 +1,11 @@
 import { Response } from "express";
+import { logger } from "@/utils/logger.util";
 
-export interface ApiResponse<T = any> {
+export interface ApiResponse<T = unknown> {
   success: boolean;
   message?: string;
   data?: T;
-  error?: string;
+  errorCode?: string;
   total?: number;
 }
 
@@ -34,30 +35,47 @@ export class ResponseUtil {
     });
   }
 
-  static badRequest(res: Response, message: string = "Bad request") {
+  static badRequest(
+    res: Response,
+    message: string = "Bad request",
+    errorCode: string = "VALIDATION_ERROR",
+  ) {
     return res.status(400).json({
       success: false,
       message,
+      errorCode,
     });
   }
 
-  static notFound(res: Response, message: string = "Resource not found") {
+  static notFound(
+    res: Response,
+    message: string = "Resource not found",
+    errorCode: string = "NOT_FOUND",
+  ) {
     return res.status(404).json({
       success: false,
       message,
+      errorCode,
     });
   }
 
   static error(
     res: Response,
-    error: any,
+    error: unknown,
     message: string = "Internal server error",
     statusCode: number = 500,
   ) {
-    console.error("API Error:", error);
+    logger.error({ err: error }, message);
+    const isProd = process.env.NODE_ENV === "production";
+    const errMessage =
+      !isProd && error instanceof Error && error.message
+        ? error.message
+        : message;
+
     return res.status(statusCode).json({
       success: false,
-      message: error?.message || message,
+      message: errMessage,
+      errorCode: "INTERNAL_SERVER_ERROR",
     });
   }
 }
